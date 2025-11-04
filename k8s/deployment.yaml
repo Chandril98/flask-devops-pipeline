@@ -1,0 +1,32 @@
+# Kubernetes Deployment: defines how to run the Flask app containers
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flaskapp-deployment
+  labels:
+    app: flaskapp
+spec:
+  replicas: 2  # Number of pods (containers) to run
+  selector:
+    matchLabels:
+      app: flaskapp  # Must match pod labels below
+  template:
+    metadata:
+      labels:
+        app: flaskapp
+    spec:
+      containers:
+      - name: flaskapp
+        # Replace <DOCKERHUB_USERNAME> with your Docker Hub username
+        image: docker.io/chandrilm/flaskapp:latest
+        ports:
+        - containerPort: 5000  # Flask app listens on port 5000
+
+        # Readiness probe to check container health
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10

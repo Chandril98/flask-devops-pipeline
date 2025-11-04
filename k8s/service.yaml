@@ -1,0 +1,14 @@
+# Exposes your app outside the cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: flaskapp-service
+spec:
+  # LoadBalancer makes it accessible from the Internet
+  type: LoadBalancer
+  selector:
+    app: flaskapp  # Match the Deployment's label
+  ports:
+    - protocol: TCP
+      port: 80         # Port exposed externally
+      targetPort: 5000 # Port inside the container
